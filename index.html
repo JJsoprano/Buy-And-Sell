@@ -19,6 +19,7 @@
       --border: #dfe4e1;
       --ebay-blue: #0064d2;
       --fb-blue: #1877f2;
+      --posh-red: #822433;
       --radius: 12px;
       --shadow: 0 6px 20px rgba(22, 48, 36, 0.08);
     }
@@ -93,7 +94,7 @@
     }
     nav a:hover { color: var(--green-main); }
 
-    .nav-marketplaces { display: flex; gap: 8px; }
+    .nav-marketplaces { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill-btn {
       display: inline-flex;
       align-items: center;
@@ -112,6 +113,7 @@
     .btn-green { background: var(--green-main); color: #fff; }
     .btn-ebay { background: var(--ebay-blue); color: #fff; }
     .btn-fb { background: var(--fb-blue); color: #fff; }
+    .btn-posh { background: var(--posh-red); color: #fff; }
     .btn-outline { background: transparent; border: 1.5px solid var(--green-main); color: var(--green-main); }
 
     /* Hero */
@@ -335,6 +337,7 @@
       <div class="nav-marketplaces">
         <a id="store-ebay-link" href="https://www.ebay.com" target="_blank" rel="noopener" class="pill-btn btn-ebay">eBay Store</a>
         <a id="store-fb-link" href="https://www.facebook.com/profile.php?id=61589305727330" target="_blank" rel="noopener" class="pill-btn btn-fb">FB Marketplace</a>
+        <a id="store-posh-link" href="https://poshmark.com/closet/alexmousa12" target="_blank" rel="noopener" class="pill-btn btn-posh">Poshmark</a>
       </div>
     </div>
   </header>
@@ -344,7 +347,7 @@
     <div class="hero-inner">
       <div>
         <h2>Quality Pre-Owned & Overstock Deals in North Columbus</h2>
-        <p>Browse our live in-store inventory separated by department. Hold items for pickup at Sharon Woods Center, message us on Facebook Marketplace, or order shipped items through our eBay store.</p>
+        <p>Browse our live in-store inventory separated by department. Hold items for pickup at Sharon Woods Center, message us on Facebook Marketplace, or shop our eBay and Poshmark stores.</p>
         <div class="hero-actions">
           <a href="#sec-furniture" class="pill-btn btn-gold">Browse Live Inventory</a>
           <a href="#sell-visit" class="pill-btn btn-outline" style="border-color:#fff; color:#fff;">Sell / Trade With Us</a>
@@ -481,6 +484,7 @@
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
         <a href="https://www.ebay.com" target="_blank" rel="noopener" class="pill-btn btn-ebay">Shop eBay</a>
         <a href="https://www.facebook.com/profile.php?id=61589305727330" target="_blank" rel="noopener" class="pill-btn btn-fb">Shop Facebook</a>
+        <a href="https://poshmark.com/closet/alexmousa12" target="_blank" rel="noopener" class="pill-btn btn-posh">Shop Poshmark</a>
         <button id="openStaffBtn" class="pill-btn btn-gold">+ Staff Intake</button>
       </div>
     </div>
@@ -544,9 +548,13 @@
           <label>Facebook Marketplace URL (Optional)</label>
           <input type="url" id="inFb" placeholder="https://www.facebook.com/marketplace/item/..." />
         </div>
+        <div class="form-group">
+          <label>Poshmark Listing URL (Optional)</label>
+          <input type="url" id="inPosh" placeholder="https://poshmark.com/listing/..." />
+        </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <button type="button" id="copyListingBtn" class="pill-btn btn-outline" style="flex:1; justify-content:center;">📋 Copy eBay/FB Text</button>
+          <button type="button" id="copyListingBtn" class="pill-btn btn-outline" style="flex:1; justify-content:center;">📋 Copy eBay/FB/Posh Text</button>
           <button type="submit" class="pill-btn btn-green" style="flex:1; justify-content:center;">Save to Storefront</button>
         </div>
         <p id="staffStatus" style="font-size:0.85rem; margin-top:8px; font-weight:600;"></p>
@@ -603,6 +611,9 @@
           const fbBtn = item.FB_URL
             ? `<a href="${item.FB_URL}" target="_blank" rel="noopener" class="pill-btn btn-fb">View on FB Marketplace</a>`
             : "";
+          const poshBtn = item.Poshmark_URL
+            ? `<a href="${item.Poshmark_URL}" target="_blank" rel="noopener" class="pill-btn btn-posh">View on Poshmark</a>`
+            : "";
           const safeTitle = String(item.Title || "").replace(/'/g, "\\'");
 
           return `
@@ -626,6 +637,7 @@
                 <div class="card-actions">
                   ${ebayBtn}
                   ${fbBtn}
+                  ${poshBtn}
                   <button type="button" onclick="requestHold('${safeTitle}', '${item.Price}', '${item.Section}')" class="pill-btn btn-gold">Hold In-Store / Inquire</button>
                 </div>
               </div>
@@ -705,7 +717,7 @@
     };
     document.getElementById("closeStaffBtn").onclick = () => staffModal.classList.remove("open");
 
-    // One-Click Copy Helper for eBay / Facebook Marketplace
+    // One-Click Copy Helper for eBay / Facebook Marketplace / Poshmark
     document.getElementById("copyListingBtn").onclick = () => {
       const title = document.getElementById("inTitle").value || "Item Title";
       const price = document.getElementById("inPrice").value || "0";
@@ -715,7 +727,7 @@
 
       const text = `${title} - $${price}\nCondition: ${cond}\n${specs ? "Details: " + specs + "\n" : ""}${desc}\n\nAvailable at Buy & Sell General Store\nSharon Woods Center - 1760 E Dublin-Granville Rd, Columbus, OH 43229\nOpen Daily 10:30 AM - 7:30 PM | (614) 882-5566`;
       navigator.clipboard.writeText(text);
-      document.getElementById("staffStatus").textContent = "📋 Listing copied! Ready to paste into eBay or Facebook Marketplace.";
+      document.getElementById("staffStatus").textContent = "📋 Listing copied! Ready to paste into eBay, Facebook, or Poshmark.";
     };
 
     // Staff Intake Submit (sends PIN with payload)
@@ -733,7 +745,8 @@
         description: document.getElementById("inDesc").value,
         imageUrl: document.getElementById("inImg").value,
         ebayUrl: document.getElementById("inEbay").value,
-        fbUrl: document.getElementById("inFb").value
+        fbUrl: document.getElementById("inFb").value,
+        poshUrl: document.getElementById("inPosh").value
       };
 
       allItems.unshift({
@@ -745,7 +758,8 @@
         Description: newItem.description,
         Image_URL: newItem.imageUrl,
         eBay_URL: newItem.ebayUrl,
-        FB_URL: newItem.fbUrl
+        FB_URL: newItem.fbUrl,
+        Poshmark_URL: newItem.poshUrl
       });
       renderSections(allItems);
 
