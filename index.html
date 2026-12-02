@@ -1055,6 +1055,7 @@
     <script>
       const APPS_SCRIPT_URL =
         "https://script.google.com/macros/s/AKfycbyy12M6nYXGYoC9OiUMC2JuiZiS948ii_iKLX0j4D2Sn_hpJH4sDv8GUwQ4IB2oq7m4Ig/exec";
+      const STORE_URL = "https://buyandsellgeneralstore.netlify.app";
       const STAFF_PIN = "1760";
       let activeStaffPin = sessionStorage.getItem("bs_staff_pin") || "";
 
@@ -1098,6 +1099,14 @@
         const s = String(rawPrice || "").trim();
         if (!s) return "Inquire";
         return /^\d/.test(s) ? `$${s}` : s;
+      }
+
+      function ensureStoreLink(desc) {
+        const clean = String(desc || "").trim();
+        if (!clean) return `More items & holds: ${STORE_URL}`;
+        return clean.includes("buyandsellgeneralstore.netlify.app")
+          ? clean
+          : `${clean} More items & holds: ${STORE_URL}`;
       }
 
       function renderSections(items) {
@@ -1249,12 +1258,12 @@
         );
         const cond = document.getElementById("inCondition").value;
         const specs = document.getElementById("inSpecs").value;
-        const desc = document.getElementById("inDesc").value;
+        const desc = ensureStoreLink(document.getElementById("inDesc").value);
 
-        const text = `${title} - ${priceLabel}\nCondition: ${cond}\n${specs ? "Details: " + specs + "\n" : ""}${desc}\n\nAvailable at Buy & Sell General Store\nSharon Woods Center - 1760 E Dublin-Granville Rd, Columbus, OH 43229\nOpen Daily 10:30 AM - 7:30 PM | (614) 882-5566`;
+        const text = `${title} - ${priceLabel}\nCondition: ${cond}\n${specs ? "Details: " + specs + "\n" : ""}${desc}\n\nShop & Hold Online: ${STORE_URL}\nBuy & Sell General Store\nSharon Woods Center - 1760 E Dublin-Granville Rd, Columbus, OH 43229\nOpen Daily 10:30 AM - 7:30 PM | (614) 882-5566`;
         navigator.clipboard.writeText(text);
         document.getElementById("staffStatus").textContent =
-          "📋 Listing copied! Ready to paste into eBay, Facebook, Poshmark, or OfferUp.";
+          "📋 Listing copied with store link! Ready to paste into eBay, Facebook, Poshmark, or OfferUp.";
       };
 
       document
@@ -1270,7 +1279,7 @@
             condition: document.getElementById("inCondition").value,
             price: document.getElementById("inPrice").value.trim(),
             specs: document.getElementById("inSpecs").value.trim(),
-            description: document.getElementById("inDesc").value.trim(),
+            description: ensureStoreLink(document.getElementById("inDesc").value),
             imageUrl: document.getElementById("inImg").value.trim(),
             ebayUrl: document.getElementById("inEbay").value.trim(),
             fbUrl: document.getElementById("inFb").value.trim(),
