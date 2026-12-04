@@ -962,7 +962,9 @@
         <div class="header-right">
           <div class="header-contact-row">
             <div class="header-phone-block">
-              <span class="eyebrow">Buy & Sell General Store • Columbus, OH</span>
+              <span class="eyebrow"
+                >Buy & Sell General Store • Columbus, OH</span
+              >
               <a href="tel:6148825566" class="big-phone">(614) 882-5566</a>
               <a
                 href="https://www.google.com/maps/search/?api=1&query=1760+E+Dublin+Granville+Rd+Columbus+OH+43229"
@@ -981,7 +983,9 @@
 
           <nav class="main-nav">
             <a href="#" onclick="selectDept('ALL')">Home</a>
-            <a href="#live-inventory" onclick="selectDept('ALL')">Shop Live Inventory</a>
+            <a href="#live-inventory" onclick="selectDept('ALL')"
+              >Shop Live Inventory</a
+            >
             <a href="#sell-promo">What We Buy</a>
             <a href="#large-item-form">Hold / Large Item Form</a>
             <a href="#store-sidebar">Contact & Hours</a>
@@ -1170,7 +1174,9 @@
           </p>
           <p>
             Please fill out our
-            <a href="#large-item-form" class="sb-link">larger items & hold form</a>
+            <a href="#large-item-form" class="sb-link"
+              >larger items & hold form</a
+            >
             below. We will let you know if we are interested to save you time,
             or hold any in-store item for your visit.
           </p>
@@ -1279,8 +1285,8 @@
             </p>
             <p>
               Whether you're upgrading your tech or furnishing a room on a
-              budget, Buy & Sell General Store makes it easy to trade in,
-              save, and shop—all in one North Columbus stop.
+              budget, Buy & Sell General Store makes it easy to trade in, save,
+              and shop—all in one North Columbus stop.
             </p>
           </div>
           <div class="promo-graphic">
@@ -1305,10 +1311,16 @@
             Have a large item to sell or want us to hold an item in-store?
           </div>
           <div class="lead-box">
-            <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 14px">
+            <p
+              style="
+                font-size: 0.9rem;
+                color: var(--muted);
+                margin-bottom: 14px;
+              "
+            >
               Complete the form below to hold an item for same-day pickup or
-              send details on furniture and appliances you'd like to sell. You'll
-              receive an instant email confirmation.
+              send details on furniture and appliances you'd like to sell.
+              You'll receive an instant email confirmation.
             </p>
             <form id="sellerLeadForm">
               <div class="form-grid-2">
@@ -1720,9 +1732,10 @@
         if (!cleaned) return "";
         const match =
           cleaned.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
-          cleaned.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+          cleaned.match(/[?&]id=([a-zA-Z0-9_-]+)/) ||
+          cleaned.match(/\/d\/([a-zA-Z0-9_-]+)/);
         if (match && match[1]) {
-          return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+          return `https://lh3.googleusercontent.com/d/${match[1]}`;
         }
         return cleaned;
       }
@@ -1756,12 +1769,14 @@
         document.querySelectorAll(".cat-tile").forEach((tile) => {
           tile.classList.toggle("active", tile.dataset.dept === dept);
         });
-        ["Furniture", "Electronics", "Appliances", "Clothing"].forEach((sec) => {
-          const el = document.getElementById(`sec-${sec}`);
-          if (el) {
-            el.classList.toggle("hidden-sec", dept !== "ALL" && dept !== sec);
-          }
-        });
+        ["Furniture", "Electronics", "Appliances", "Clothing"].forEach(
+          (sec) => {
+            const el = document.getElementById(`sec-${sec}`);
+            if (el) {
+              el.classList.toggle("hidden-sec", dept !== "ALL" && dept !== sec);
+            }
+          },
+        );
         const invEl = document.getElementById("live-inventory");
         if (invEl && dept !== "ALL") {
           invEl.scrollIntoView({ behavior: "smooth" });
@@ -1901,7 +1916,8 @@
         currentGallery = parseImageList(item.Image_URL);
         currentSlide = 0;
 
-        document.getElementById("qvCond").textContent = item.Condition || "Good";
+        document.getElementById("qvCond").textContent =
+          item.Condition || "Good";
         document.getElementById("qvTitle").textContent = item.Title || "";
         document.getElementById("qvPrice").textContent = priceLabel;
         document.getElementById("qvDesc").textContent = item.Description || "";
@@ -1936,7 +1952,11 @@
 
         document.getElementById("qvHoldBtn").onclick = () => {
           closeQuickView();
-          requestHold(item.Title || "", priceLabel, item.Section || "Furniture");
+          requestHold(
+            item.Title || "",
+            priceLabel,
+            item.Section || "Furniture",
+          );
         };
 
         document.getElementById("quickViewModal").classList.add("open");
@@ -1946,12 +1966,16 @@
         document.getElementById("quickViewModal").classList.remove("open");
       }
 
-      document.getElementById("quickViewModal").addEventListener("click", (e) => {
-        if (e.target.id === "quickViewModal") closeQuickView();
-      });
+      document
+        .getElementById("quickViewModal")
+        .addEventListener("click", (e) => {
+          if (e.target.id === "quickViewModal") closeQuickView();
+        });
 
       document.addEventListener("keydown", (e) => {
-        if (!document.getElementById("quickViewModal").classList.contains("open"))
+        if (
+          !document.getElementById("quickViewModal").classList.contains("open")
+        )
           return;
         if (e.key === "ArrowLeft") stepGallery(-1);
         if (e.key === "ArrowRight") stepGallery(1);
@@ -2066,7 +2090,9 @@
           e.preventDefault();
           const statusEl = document.getElementById("staffStatus");
           const rawDesc = document.getElementById("inDesc").value.trim();
-          const storeDesc = rawDesc.includes("buyandsellgeneralstore.netlify.app")
+          const storeDesc = rawDesc.includes(
+            "buyandsellgeneralstore.netlify.app",
+          )
             ? rawDesc
             : `${rawDesc}${rawDesc ? " " : ""}More items & holds: ${STORE_URL}`;
 
