@@ -73,7 +73,7 @@
         letter-spacing: -0.02em;
       }
 
-      /* Clean New-Uses Style Header */
+      /* Header */
       header {
         background: #fff;
         border-bottom: 1px solid var(--border);
@@ -191,7 +191,7 @@
         color: var(--gold-500);
       }
 
-      /* Two-Column Page Shell (Matching New Uses Layout) */
+      /* Two-Column Page Shell */
       .page-shell {
         max-width: 1280px;
         margin: 0 auto;
@@ -321,7 +321,7 @@
         min-width: 0;
       }
 
-      /* 4-Tile Category Photo Strip (Top of Right Column) */
+      /* 4-Tile Category Photo Strip */
       .cat-strip {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -373,7 +373,7 @@
         color: #fff;
       }
 
-      /* Centered Editorial Welcome Block (Matching Screenshot 1) */
+      /* Editorial Welcome Block */
       .editorial-intro {
         text-align: center;
         padding: 10px 16px 28px;
@@ -506,10 +506,11 @@
 
       .card-img-box {
         position: relative;
-        height: 195px;
+        height: 205px;
         background: #fff;
         border-bottom: 1px solid var(--border);
         cursor: pointer;
+        overflow: hidden;
       }
 
       .card-img {
@@ -517,6 +518,11 @@
         height: 100%;
         object-fit: contain;
         padding: 8px;
+        transition: transform 0.2s ease;
+      }
+
+      .card:hover .card-img {
+        transform: scale(1.03);
       }
 
       .cond-tag {
@@ -529,6 +535,21 @@
         font-weight: 800;
         padding: 3px 8px;
         border-radius: 6px;
+      }
+
+      .photo-count-tag {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        background: rgba(17, 38, 29, 0.85);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
       }
 
       .card-body {
@@ -551,6 +572,10 @@
         line-height: 1.3;
         margin-bottom: 6px;
         cursor: pointer;
+      }
+
+      .card h4:hover {
+        color: var(--green-800);
       }
 
       .card-desc {
@@ -620,7 +645,7 @@
         background: var(--gold-400);
       }
 
-      /* Split Promo Section (Matching "We now buy & sell electronics!" in Screenshot 2) */
+      /* Split Promo Section */
       .promo-split {
         display: grid;
         grid-template-columns: 1.15fr 0.85fr;
@@ -681,7 +706,7 @@
         margin-bottom: 14px;
       }
 
-      /* Full-Width Banner Bar (Matching "Have a large item to sell?" in Screenshot 2) */
+      /* Full-Width Banner Bar & Form */
       .banner-bar {
         background: var(--green-800);
         color: #fff;
@@ -747,12 +772,13 @@
         gap: 20px;
       }
 
-      /* Modals */
+      /* Multi-Photo Gallery Quick View Modal */
       .modal-backdrop {
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(12, 24, 18, 0.62);
+        background: rgba(12, 24, 18, 0.72);
+        backdrop-filter: blur(4px);
         z-index: 200;
         align-items: center;
         justify-content: center;
@@ -765,22 +791,110 @@
 
       .modal-box {
         background: #fff;
-        max-width: 540px;
+        max-width: 620px;
         width: 100%;
         border-radius: 14px;
         padding: 22px;
         max-height: 92vh;
         overflow-y: auto;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      }
+
+      .gallery-stage {
+        position: relative;
+        width: 100%;
+        height: 360px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin-bottom: 10px;
       }
 
       .qv-img {
         width: 100%;
-        max-height: 320px;
+        height: 100%;
         object-fit: contain;
+        padding: 10px;
+      }
+
+      .gal-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
         border: 1px solid var(--border);
-        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.94);
+        color: var(--green-900);
+        font-size: 1.2rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+        transition:
+          background 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      .gal-arrow:hover {
+        background: var(--gold-500);
+        color: #16221b;
+      }
+
+      .gal-arrow.prev {
+        left: 10px;
+      }
+      .gal-arrow.next {
+        right: 10px;
+      }
+
+      .gal-counter {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(17, 38, 29, 0.82);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+
+      .gal-thumbs {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 6px;
         margin-bottom: 14px;
-        padding: 8px;
+      }
+
+      .gal-thumb {
+        width: 64px;
+        height: 64px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        border: 2px solid var(--border);
+        background: #fff;
+        padding: 3px;
+        cursor: pointer;
+        object-fit: contain;
+        opacity: 0.65;
+        transition:
+          opacity 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      .gal-thumb:hover,
+      .gal-thumb.active {
+        opacity: 1;
+        border-color: var(--green-800);
       }
 
       .pill-btn {
@@ -822,11 +936,14 @@
           border-left: none;
           padding-left: 0;
         }
+        .gallery-stage {
+          height: 280px;
+        }
       }
     </style>
   </head>
   <body>
-    <!-- Header (Modeled on New Uses Top Bar & Nav) -->
+    <!-- Header -->
     <header>
       <div class="header-inner">
         <a href="#" class="brand">
@@ -875,7 +992,7 @@
 
     <!-- Main Two-Column Layout -->
     <div class="page-shell">
-      <!-- LEFT SIDEBAR (Store Info, Hours, Socials, CTA, Map, Storefront) -->
+      <!-- LEFT SIDEBAR -->
       <aside class="store-sidebar" id="store-sidebar">
         <h2>Buy & Sell General Store<br />Columbus, OH</h2>
 
@@ -1036,7 +1153,7 @@
           </button>
         </div>
 
-        <!-- Centered Editorial Intro (Matching Screenshot 1) -->
+        <!-- Centered Editorial Intro -->
         <section class="editorial-intro">
           <h2>
             Your go-to spot for buying and selling gently-used furniture,
@@ -1045,8 +1162,8 @@
           <p>
             All items are reviewed for great quality, with like-new styles
             available to shop and <strong>CASH ON THE SPOT</strong> for the
-            items you sell to us. Simply walk in during store hours with the
-            items you'd like to sell.
+            items you sell to us. Click any item photo to view its full photo
+            gallery, or walk in during store hours to shop and sell.
           </p>
           <p class="sub-callout">
             Wanting to sell large furniture pieces or commercial equipment?
@@ -1149,7 +1266,7 @@
           </section>
         </div>
 
-        <!-- Split Promo Block (Modeled on Screenshot 2 "We now buy & sell electronics!") -->
+        <!-- Split Promo Block -->
         <section class="promo-split" id="sell-promo">
           <div>
             <h3>We buy & sell electronics, appliances & home goods!</h3>
@@ -1182,7 +1299,7 @@
           </div>
         </section>
 
-        <!-- Full-Width "Have a large item to sell?" Banner + Form -->
+        <!-- Full-Width Banner + Form -->
         <section id="large-item-form">
           <div class="banner-bar">
             Have a large item to sell or want us to hold an item in-store?
@@ -1290,7 +1407,7 @@
       </div>
     </footer>
 
-    <!-- Quick View Modal -->
+    <!-- Multi-Photo Quick View Gallery Modal -->
     <div class="modal-backdrop" id="quickViewModal">
       <div class="modal-box">
         <div
@@ -1319,17 +1436,48 @@
             style="
               border: none;
               background: #f0f2f1;
-              width: 30px;
-              height: 30px;
+              width: 32px;
+              height: 32px;
               border-radius: 50%;
-              font-size: 1.2rem;
+              font-size: 1.25rem;
               cursor: pointer;
             "
           >
             ×
           </button>
         </div>
-        <img id="qvImg" src="" alt="" class="qv-img" />
+
+        <div class="gallery-stage">
+          <button
+            type="button"
+            class="gal-arrow prev"
+            id="galPrevBtn"
+            onclick="stepGallery(-1)"
+            aria-label="Previous photo"
+          >
+            ‹
+          </button>
+          <img
+            id="qvImg"
+            src=""
+            alt=""
+            class="qv-img"
+            referrerpolicy="no-referrer"
+          />
+          <button
+            type="button"
+            class="gal-arrow next"
+            id="galNextBtn"
+            onclick="stepGallery(1)"
+            aria-label="Next photo"
+          >
+            ›
+          </button>
+          <span class="gal-counter" id="galCounter">1 / 1</span>
+        </div>
+
+        <div class="gal-thumbs" id="galThumbs"></div>
+
         <div
           style="
             display: flex;
@@ -1390,7 +1538,7 @@
               type="text"
               id="inTitle"
               required
-              placeholder="e.g., Gucci Polarized Sunglasses GG0061S"
+              placeholder="e.g., Golden Technologies MaxiComfort Lift Chair"
             />
           </div>
           <div class="form-grid-2">
@@ -1421,7 +1569,7 @@
                 type="text"
                 id="inPrice"
                 required
-                placeholder="e.g., 149 or Starts at $30+ (Varies)"
+                placeholder="e.g., 350 or Starts at $30+ (Varies)"
               />
             </div>
             <div class="form-group">
@@ -1429,7 +1577,7 @@
               <input
                 type="text"
                 id="inSpecs"
-                placeholder="Brand • Model • In-Store Only"
+                placeholder="Brand • Model • Accessories Included"
               />
             </div>
           </div>
@@ -1442,12 +1590,15 @@
             ></textarea>
           </div>
           <div class="form-group">
-            <label>Photo URL (Google Drive Share Link or Direct Image)</label>
-            <input
-              type="url"
+            <label
+              >Photo URLs (Paste 1 or multiple Google Drive links separated by
+              commas — 1st photo is main cover)</label
+            >
+            <textarea
               id="inImg"
-              placeholder="https://drive.google.com/file/d/..."
-            />
+              rows="2"
+              placeholder="https://drive.google.com/file/d/STUDIO_PHOTO/view, https://drive.google.com/file/d/ACTUAL_PHOTO/view"
+            ></textarea>
           </div>
           <div class="form-grid-2">
             <div class="form-group">
@@ -1541,8 +1692,13 @@
         "https://script.google.com/macros/s/AKfycbyy12M6nYXGYoC9OiUMC2JuiZiS948ii_iKLX0j4D2Sn_hpJH4sDv8GUwQ4IB2oq7m4Ig/exec";
       const STORE_URL = "https://buyandsellgeneralstore.netlify.app";
       const STAFF_PIN = "1760";
+      const PLACEHOLDER_IMG =
+        "https://via.placeholder.com/600x400?text=Buy+%26+Sell+General+Store";
+
       let activeStaffPin = sessionStorage.getItem("bs_staff_pin") || "";
       let allItems = [];
+      let currentGallery = [];
+      let currentSlide = 0;
 
       async function loadInventory() {
         try {
@@ -1556,12 +1712,12 @@
         renderSections(allItems);
       }
 
-      function formatImageUrl(url) {
-        if (!url)
-          return "https://via.placeholder.com/600x400?text=Buy+%26+Sell+General+Store";
+      function formatSingleImageUrl(url) {
+        if (!url) return "";
         const cleaned = String(url)
           .trim()
           .replace(/^\[|\]$/g, "");
+        if (!cleaned) return "";
         const match =
           cleaned.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) ||
           cleaned.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -1569,6 +1725,15 @@
           return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
         }
         return cleaned;
+      }
+
+      function parseImageList(rawField) {
+        if (!rawField) return [PLACEHOLDER_IMG];
+        const parts = String(rawField)
+          .split(/[\n,|]+/)
+          .map((s) => formatSingleImageUrl(s))
+          .filter(Boolean);
+        return parts.length ? parts : [PLACEHOLDER_IMG];
       }
 
       function cleanMarketUrl(raw) {
@@ -1621,7 +1786,8 @@
           grid.innerHTML = filtered
             .map((item) => {
               const globalIdx = allItems.indexOf(item);
-              const img = formatImageUrl(item.Image_URL);
+              const imgs = parseImageList(item.Image_URL);
+              const coverImg = imgs[0];
               const priceLabel = formatPriceDisplay(item.Price);
 
               const ebayUrl = cleanMarketUrl(item.eBay_URL);
@@ -1651,12 +1817,17 @@
                 <span class="cond-tag">${item.Condition || "Good"}</span>
                 <img
                   class="card-img"
-                  src="${img}"
+                  src="${coverImg}"
                   alt="${item.Title}"
                   loading="lazy"
                   referrerpolicy="no-referrer"
-                  onerror="this.onerror=null;this.src='https://via.placeholder.com/600x400?text=Buy+%26+Sell+General+Store';"
+                  onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}';"
                 />
+                ${
+                  imgs.length > 1
+                    ? `<span class="photo-count-tag">📷 ${imgs.length} Photos</span>`
+                    : ""
+                }
               </div>
               <div class="card-body">
                 <div class="price">${priceLabel}</div>
@@ -1673,15 +1844,69 @@
         });
       }
 
+      function updateGalleryView() {
+        const mainImg = document.getElementById("qvImg");
+        const counter = document.getElementById("galCounter");
+        const prevBtn = document.getElementById("galPrevBtn");
+        const nextBtn = document.getElementById("galNextBtn");
+        const thumbsEl = document.getElementById("galThumbs");
+
+        mainImg.src = currentGallery[currentSlide] || PLACEHOLDER_IMG;
+        counter.textContent = `${currentSlide + 1} / ${currentGallery.length}`;
+
+        const hasMultiple = currentGallery.length > 1;
+        prevBtn.style.display = hasMultiple ? "flex" : "none";
+        nextBtn.style.display = hasMultiple ? "flex" : "none";
+        counter.style.display = hasMultiple ? "inline-block" : "none";
+
+        if (hasMultiple) {
+          thumbsEl.style.display = "flex";
+          thumbsEl.innerHTML = currentGallery
+            .map(
+              (src, i) => `
+              <img
+                src="${src}"
+                alt="Photo ${i + 1}"
+                class="gal-thumb ${i === currentSlide ? "active" : ""}"
+                referrerpolicy="no-referrer"
+                onclick="goToSlide(${i})"
+                onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}';"
+              />
+            `,
+            )
+            .join("");
+        } else {
+          thumbsEl.style.display = "none";
+          thumbsEl.innerHTML = "";
+        }
+      }
+
+      function stepGallery(delta) {
+        if (currentGallery.length <= 1) return;
+        currentSlide =
+          (currentSlide + delta + currentGallery.length) %
+          currentGallery.length;
+        updateGalleryView();
+      }
+
+      function goToSlide(index) {
+        currentSlide = index;
+        updateGalleryView();
+      }
+
       function openQuickView(idx) {
         const item = allItems[idx];
         if (!item) return;
         const priceLabel = formatPriceDisplay(item.Price);
+        currentGallery = parseImageList(item.Image_URL);
+        currentSlide = 0;
+
         document.getElementById("qvCond").textContent = item.Condition || "Good";
-        document.getElementById("qvImg").src = formatImageUrl(item.Image_URL);
         document.getElementById("qvTitle").textContent = item.Title || "";
         document.getElementById("qvPrice").textContent = priceLabel;
         document.getElementById("qvDesc").textContent = item.Description || "";
+
+        updateGalleryView();
 
         const specsEl = document.getElementById("qvSpecs");
         if (item.Specs) {
@@ -1723,6 +1948,14 @@
 
       document.getElementById("quickViewModal").addEventListener("click", (e) => {
         if (e.target.id === "quickViewModal") closeQuickView();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("quickViewModal").classList.contains("open"))
+          return;
+        if (e.key === "ArrowLeft") stepGallery(-1);
+        if (e.key === "ArrowRight") stepGallery(1);
+        if (e.key === "Escape") closeQuickView();
       });
 
       function requestHold(title, priceLabel, section) {
@@ -1837,6 +2070,13 @@
             ? rawDesc
             : `${rawDesc}${rawDesc ? " " : ""}More items & holds: ${STORE_URL}`;
 
+          const cleanedUrls = document
+            .getElementById("inImg")
+            .value.split(/[\n,|]+/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .join(", ");
+
           const newItem = {
             action: "add_item",
             pin: activeStaffPin,
@@ -1846,7 +2086,7 @@
             price: document.getElementById("inPrice").value.trim(),
             specs: document.getElementById("inSpecs").value.trim(),
             description: storeDesc,
-            imageUrl: document.getElementById("inImg").value.trim(),
+            imageUrl: cleanedUrls,
             ebayUrl: document.getElementById("inEbay").value.trim(),
             fbUrl: document.getElementById("inFb").value.trim(),
             poshUrl: document.getElementById("inPosh").value.trim(),
